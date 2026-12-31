@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#090b12">
+    <title>ReelTime — Movie tickets</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+    <a class="brand" href="/" aria-label="ReelTime home">
+        <span class="brand-mark" aria-hidden="true">R</span>
+        <span>reel<span class="brand-accent">time</span></span>
+    </a>
+    <div class="topbar-right">
+        <span class="live-indicator"><span></span> LIVE SHOWTIMES</span>
+        <span id="profile-badge" class="profile-badge">Guest</span>
+    </div>
+</header>
+
+<main class="page-shell">
+    <section class="hero">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT NIGHT OUT</p>
+            <h1>Big screen.<br><span>Better plans.</span></h1>
+            <p class="hero-description">Find the film, pick your seats, and make it a night to remember.</p>
+            <a class="hero-link" href="#booking-flow">Explore showtimes <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="hero-ticket">
+                <span class="ticket-kicker">TONIGHT'S PLAN</span>
+                <span class="ticket-star">✳</span>
+                <span class="ticket-label">Lights down.<br>Volume up.</span>
+                <span class="ticket-barcode"></span>
+            </div>
+            <span class="floating-spark spark-one">✦</span>
+            <span class="floating-spark spark-two">✧</span>
+        </div>
+    </section>
+
+    <div id="loading-banner" class="loading-banner" role="status" hidden>
+        <span class="spinner" aria-hidden="true"></span><span id="loading-message">Loading showtimes…</span>
+    </div>
+    <div id="error-banner" class="error-banner" role="alert" hidden>
+        <span class="error-icon" aria-hidden="true">!</span><span id="error-message"></span>
+        <button id="dismiss-error" class="dismiss-button" type="button" aria-label="Dismiss error">×</button>
+    </div>
+
+    <section id="booking-flow" class="booking-section">
+        <div class="section-heading">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> MAKE IT A MOVIE NIGHT</p>
+                <h2>Find your <span>show.</span></h2>
+            </div>
+            <p class="section-note">A few good choices, one great night.</p>
+        </div>
+
+        <div class="booking-layout">
+            <div class="booking-main">
+                <section class="flow-step">
+                    <div class="step-heading">
+                        <span class="step-number">01</span>
+                        <div><h3>Where are you watching?</h3><p>Choose your city to see nearby cinemas.</p></div>
+                    </div>
+                    <div class="city-row">
+                        <label class="select-wrap" for="city-select">
+                            <span class="field-label">YOUR CITY</span>
+                            <select id="city-select" name="city" disabled>
+                                <option value="">Loading cities…</option>
+                            </select>
+                        </label>
+                        <p id="theatre-count" class="inline-note">Choose a city to get started.</p>
+                    </div>
+                </section>
+
+                <section class="flow-step">
+                    <div class="step-heading">
+                        <span class="step-number">02</span>
+                        <div><h3>Pick your picture</h3><p>Hand-picked stories currently showing near you.</p></div>
+                    </div>
+                    <div id="movie-list" class="movie-grid" aria-live="polite">
+                        <p class="empty-state">Choose a city to explore movies.</p>
+                    </div>
+                </section>
+
+                <section class="flow-step">
+                    <div class="step-heading step-heading-spread">
+                        <div class="step-heading-main">
+                            <span class="step-number">03</span>
+                            <div><h3>Choose a show</h3><p>Pick a date, then find your perfect time.</p></div>
+                        </div>
+                        <label class="date-field" for="show-date">
+                            <span class="field-label">SHOW DATE</span>
+                            <input id="show-date" type="date" disabled>
+                        </label>
+                    </div>
+                    <div id="show-list" class="show-grid" aria-live="polite">
+                        <p class="empty-state">Select a movie to see showtimes.</p>
+                    </div>
+                </section>
+
+                <section id="seat-section" class="flow-step seat-step" hidden>
+                    <div class="step-heading step-heading-spread">
+                        <div class="step-heading-main">
+                            <span class="step-number">04</span>
+                            <div><h3>Make it your seat</h3><p id="seat-show-label">Choose seats from the live seat map.</p></div>
+                        </div>
+                        <span class="seat-limit">UP TO 9 SEATS</span>
+                    </div>
+                    <div class="screen-wrap"><span class="screen-glow"></span><span class="screen-label">SCREEN</span></div>
+                    <div id="seat-map" class="seat-map" aria-label="Available cinema seats"></div>
+                    <div class="seat-legend" aria-label="Seat legend">
+                        <span><i class="legend-dot available-dot"></i> Available</span>
+                        <span><i class="legend-dot selected-dot"></i> Selected</span>
+                        <span><i class="legend-dot booked-dot"></i> Booked</span>
+                    </div>
+                </section>
+            </div>
+
+            <aside class="summary-card" aria-label="Booking summary">
+                <div class="summary-topline"><span>YOUR EVENING</span><span class="summary-spark">✦</span></div>
+                <h3>Booking<br>summary</h3>
+                <div id="summary-empty" class="summary-empty">
+                    <div class="summary-icon" aria-hidden="true">✳</div>
+                    <p>Your movie night<br>starts with a seat.</p>
+                </div>
+                <div id="summary-content" hidden>
+                    <div class="summary-movie">
+                        <span id="summary-movie-title">—</span>
+                        <small id="summary-show-time">—</small>
+                    </div>
+                    <div class="summary-line"><span>Cinema</span><span id="summary-theatre">—</span></div>
+                    <div class="summary-line"><span>Seats</span><span id="summary-seats">—</span></div>
+                    <div class="summary-total"><span>Estimated total</span><strong id="summary-total">₹0</strong></div>
+                    <p class="summary-disclaimer">Final total is confirmed securely by the server.</p>
+
+                    <form id="booking-form" class="booking-form">
+                        <p class="form-title">Your details</p>
+                        <label for="customer-name">FULL NAME</label>
+                        <input id="customer-name" name="name" autocomplete="name" maxlength="100" placeholder="Name on your ticket" required>
+                        <label for="customer-email">EMAIL ADDRESS</label>
+                        <input id="customer-email" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@example.com" required>
+                        <label for="customer-phone">PHONE NUMBER</label>
+                        <input id="customer-phone" name="phone" type="tel" autocomplete="tel" pattern="[0-9+ ()-]{10,20}" minlength="10" maxlength="20" placeholder="For your booking updates" required>
+                        <button id="confirm-button" class="primary-button" type="submit" disabled>
+                            <span>Confirm booking</span><span aria-hidden="true">↗</span>
+                        </button>
+                    </form>
+                </div>
+                <p class="secure-note"><span aria-hidden="true">▣</span> Secure booking · Demo payment only</p>
+            </aside>
+        </div>
+    </section>
+
+    <section id="confirmation" class="confirmation-section" hidden aria-live="polite"></section>
+
+    <section class="history-section">
+        <div class="section-heading history-heading">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-line"></span> KEEP THE GOOD NIGHTS</p>
+                <h2>Your <span>tickets.</span></h2>
+            </div>
+            <button id="refresh-history" class="text-button" type="button" hidden>Refresh history <span aria-hidden="true">↻</span></button>
+        </div>
+        <div id="history-list" class="history-list" aria-live="polite">
+            <p class="empty-state history-empty">Your confirmed tickets will show up here.</p>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <a class="brand footer-brand" href="/" aria-label="ReelTime home"><span class="brand-mark" aria-hidden="true">R</span><span>reel<span class="brand-accent">time</span></span></a>
+    <p>A little more magic in your movie night.</p>
+    <span class="footer-note">MADE FOR THE BIG SCREEN</span>
+</footer>
+</body>
+</html>
