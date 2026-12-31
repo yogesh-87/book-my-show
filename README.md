@@ -53,7 +53,7 @@ book-my-show
 ### Prerequisites
 
 - JDK (see the Java version in `BookMyShowBE/pom.xml`)
-- The database configured in `application.properties`
+- in-memory H2 database
 - Python 3, to serve the frontend locally
 - IntelliJ IDEA (recommended)
 
