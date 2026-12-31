@@ -1,3 +1,4 @@
+const API_BASE = "http://localhost:8080";
 (() => {
     const profileStorageKey = "reeltime-profile";
     const state = {
@@ -54,7 +55,7 @@
     }
 
     async function api(path, options = {}) {
-        const response = await fetch(path, {
+       fetch(path, { to fetch(API_BASE + path, {
             headers: { "Content-Type": "application/json", ...(options.headers || {}) },
             ...options
         });
